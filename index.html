@@ -1728,6 +1728,270 @@
     scene.add(giftPoints);
 
     // =========================================================================
+    // 7D. COZY SINGLE-STORY COTTAGES (NHÀ CẤP 4) AROUND THE SNOWY CLEARING
+    // =========================================================================
+    const COTTAGES = [
+      { cx: -9.6,  cz: -6.2, w: 4.0, h: 2.20, d: 2.9, roofH: 1.50, wallCol: hexToRgb('#f1f5f9'), roofCol: hexToRgb('#ea580c') },
+      { cx: 9.4,   cz: -7.2, w: 3.7, h: 2.10, d: 2.7, roofH: 1.40, wallCol: hexToRgb('#e2e8f0'), roofCol: hexToRgb('#dc2626') },
+      { cx: -11.4, cz: 3.8,  w: 3.6, h: 2.05, d: 2.6, roofH: 1.35, wallCol: hexToRgb('#fef3c7'), roofCol: hexToRgb('#d97706') },
+      { cx: 12.2,  cz: -1.2, w: 3.8, h: 2.15, d: 2.8, roofH: 1.45, wallCol: hexToRgb('#f8fafc'), roofCol: hexToRgb('#c2410c') }
+    ];
+
+    const HOUSE_PER_UNIT = 720;
+    const HOUSE_COUNT = COTTAGES.length * HOUSE_PER_UNIT;
+    const houseGeo = new THREE.BufferGeometry();
+    const housePos = new Float32Array(HOUSE_COUNT * 3);
+    const houseCol = new Float32Array(HOUSE_COUNT * 3);
+    const houseSize = new Float32Array(HOUSE_COUNT);
+    const houseRot = new Float32Array(HOUSE_COUNT);
+
+    const houseBaseX = new Float32Array(HOUSE_COUNT);
+    const houseBaseY = new Float32Array(HOUSE_COUNT);
+    const houseBaseZ = new Float32Array(HOUSE_COUNT);
+    const houseBaseRGB = new Float32Array(HOUSE_COUNT * 3);
+    const houseBaseSize = new Float32Array(HOUSE_COUNT);
+    const housePhase = new Float32Array(HOUSE_COUNT);
+    const houseIsWindow = new Uint8Array(HOUSE_COUNT);
+    const houseScatR = new Float32Array(HOUSE_COUNT);
+    const houseScatY = new Float32Array(HOUSE_COUNT);
+    const houseScatTheta = new Float32Array(HOUSE_COUNT);
+    const houseScatDelay = new Float32Array(HOUSE_COUNT);
+
+    const SNOW_ROOF_COL = hexToRgb('#ffffff');
+    const WINDOW_GLOW_COL = hexToRgb('#fde047');
+    const WINDOW_CORE_COL = hexToRgb('#fffbeb');
+    const DOOR_WOOD_COL = hexToRgb('#b45309');
+    const CHIMNEY_COL = hexToRgb('#cbd5e1');
+
+    const chimneyTops = [];
+    let hIdx = 0;
+
+    for (let cIdx = 0; cIdx < COTTAGES.length; cIdx++) {
+      const hs = COTTAGES[cIdx];
+      const hw = hs.w * 0.5;
+      const hd = hs.d * 0.5;
+      const eaveX = hw + 0.32;
+      const eaveZ = hd + 0.36;
+      const yaw = Math.atan2(-hs.cx, -hs.cz);
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const baseY = GROUND_Y + 0.08;
+
+      // Record world chimney top for rising smoke stars
+      const chimLX = hw * 0.52;
+      const chimLZ = -hd * 0.22;
+      const chimTopY = baseY + hs.h + hs.roofH * 0.92 + 0.65;
+      chimneyTops.push({
+        x: hs.cx + chimLX * cosY + chimLZ * sinY,
+        y: chimTopY,
+        z: hs.cz - chimLX * sinY + chimLZ * cosY
+      });
+
+      for (let k = 0; k < HOUSE_PER_UNIT; k++) {
+        let lx = 0;
+        let ly = 0;
+        let lz = 0;
+        let c = hs.wallCol;
+        let pSize = 0.32 + Math.random() * 0.14;
+        let isWin = 0;
+
+        if (k < 210) {
+          // 1. Dense walls & triangular gable ends
+          const wall = k % 4;
+          if (wall === 0) {
+            lx = (Math.random() - 0.5) * hs.w;
+            ly = Math.random() * hs.h;
+            lz = hd;
+          } else if (wall === 1) {
+            lx = (Math.random() - 0.5) * hs.w;
+            ly = Math.random() * hs.h;
+            lz = -hd;
+          } else {
+            const sideSign = wall === 2 ? 1 : -1;
+            lx = sideSign * hw;
+            lz = (Math.random() - 0.5) * hs.d;
+            const maxGableY = hs.h + hs.roofH * (1.0 - Math.abs(lz) / hd);
+            ly = Math.random() * maxGableY;
+          }
+          pSize = 0.28 + Math.random() * 0.12;
+        } else if (k < 360) {
+          // 2. Evenly-spaced razor-sharp architectural outlines (pillars, base, ridge, eaves, rafters)
+          const edgeIdx = k - 210;
+          const numEdges = 15;
+          const edge = edgeIdx % numEdges;
+          const step = Math.floor(edgeIdx / numEdges);
+          const stepsPerEdge = Math.floor(150 / numEdges);
+          const t = (step + 0.5) / stepsPerEdge;
+
+          if (edge < 4) {
+            // 4 vertical corner pillars
+            lx = edge === 0 || edge === 3 ? -hw : hw;
+            lz = edge < 2 ? -hd : hd;
+            ly = t * hs.h;
+          } else if (edge < 8) {
+            // 4 ground base edges
+            ly = 0.03;
+            if (edge === 4) { lx = -hw + t * hs.w; lz = hd; }
+            else if (edge === 5) { lx = -hw + t * hs.w; lz = -hd; }
+            else if (edge === 6) { lx = -hw; lz = -hd + t * hs.d; }
+            else { lx = hw; lz = -hd + t * hs.d; }
+          } else if (edge === 8) {
+            // Roof ridge beam
+            lx = -eaveX + t * (eaveX * 2.0);
+            ly = hs.h + hs.roofH;
+            lz = 0;
+            c = SNOW_ROOF_COL;
+          } else if (edge === 9 || edge === 10) {
+            // Front & back eaves
+            lx = -eaveX + t * (eaveX * 2.0);
+            ly = hs.h - 0.08;
+            lz = edge === 9 ? eaveZ : -eaveZ;
+            c = SNOW_ROOF_COL;
+          } else {
+            // 4 sloped gable rafters
+            const sideSign = edge < 13 ? 1 : -1;
+            const zSign = edge % 2 === 0 ? 1 : -1;
+            lx = sideSign * eaveX;
+            lz = zSign * t * eaveZ;
+            ly = hs.h + hs.roofH * (1.0 - t) - t * 0.08;
+            c = SNOW_ROOF_COL;
+          }
+          pSize = 0.36 + Math.random() * 0.12;
+        } else if (k < 550) {
+          // 3. Dense 2-slope pitched tiled roof (mái dốc cấp 4) + bright snow layer
+          const slopeSign = k % 2 === 0 ? 1 : -1;
+          const u = Math.random();
+          lx = (Math.random() - 0.5) * (eaveX * 2.0);
+          lz = slopeSign * u * eaveZ;
+          const isSnowLayer = Math.random() < 0.52;
+          ly = hs.h + hs.roofH * (1.0 - u) - u * 0.08 + (isSnowLayer ? 0.07 : 0.0);
+          c = isSnowLayer ? SNOW_ROOF_COL : hs.roofCol;
+          pSize = isSnowLayer ? 0.34 + Math.random() * 0.14 : 0.32 + Math.random() * 0.14;
+        } else if (k < 660) {
+          // 4. Bright warm glowing windows (front left, front right & side windows)
+          isWin = 1;
+          const winIdx = k % 4;
+          const winW = 0.68;
+          const winH = 0.64;
+          const winY = hs.h * 0.45 + (Math.random() - 0.5) * winH;
+          if (winIdx === 0 || winIdx === 1) {
+            const sideX = winIdx === 0 ? -hs.w * 0.29 : hs.w * 0.29;
+            lx = sideX + (Math.random() - 0.5) * winW;
+            ly = winY;
+            lz = hd + 0.05;
+          } else {
+            const sideSign = winIdx === 2 ? 1 : -1;
+            lx = sideSign * (hw + 0.05);
+            ly = winY;
+            lz = (Math.random() - 0.5) * winW;
+          }
+          c = Math.random() < 0.42 ? WINDOW_CORE_COL : WINDOW_GLOW_COL;
+          pSize = 0.40 + Math.random() * 0.18;
+        } else if (k < 698) {
+          // 5. Front wooden door + bright glowing porch lantern
+          if (k >= 695) {
+            lx = (Math.random() - 0.5) * 0.08;
+            ly = hs.h * 0.80;
+            lz = hd + 0.10;
+            c = WINDOW_CORE_COL;
+            pSize = 0.52;
+            isWin = 1;
+          } else {
+            lx = (Math.random() - 0.5) * 0.66;
+            ly = Math.random() * (hs.h * 0.68);
+            lz = hd + 0.04;
+            c = DOOR_WOOD_COL;
+            pSize = 0.32 + Math.random() * 0.12;
+          }
+        } else {
+          // 6. Roof brick chimney
+          lx = chimLX + (Math.random() - 0.5) * 0.38;
+          lz = chimLZ + (Math.random() - 0.5) * 0.38;
+          ly = hs.h + hs.roofH * 0.72 + Math.random() * 0.86;
+          c = CHIMNEY_COL;
+          pSize = 0.30 + Math.random() * 0.12;
+        }
+
+        const px = hs.cx + lx * cosY + lz * sinY;
+        const pz = hs.cz - lx * sinY + lz * cosY;
+        const py = baseY + ly;
+
+        const i3 = hIdx * 3;
+        houseBaseX[hIdx] = px;
+        houseBaseY[hIdx] = py;
+        houseBaseZ[hIdx] = pz;
+        houseBaseRGB[i3] = c[0];
+        houseBaseRGB[i3 + 1] = c[1];
+        houseBaseRGB[i3 + 2] = c[2];
+        houseBaseSize[hIdx] = pSize;
+        housePhase[hIdx] = Math.random() * Math.PI * 2.0;
+        houseIsWindow[hIdx] = isWin;
+        houseRot[hIdx] = (Math.random() - 0.5) * 0.18;
+
+        const uScat = Math.random() * 2.0 - 1.0;
+        const sinPolar = Math.sqrt(Math.max(0.0, 1.0 - uScat * uScat));
+        const rad3D = 5.5 + 19.5 * Math.pow(Math.random(), 0.62);
+        houseScatR[hIdx] = Math.max(1.2, rad3D * sinPolar);
+        houseScatY[hIdx] = -1.5 + rad3D * uScat * 0.7;
+        houseScatTheta[hIdx] = Math.atan2(pz, px) + 1.0 + Math.random() * 2.0;
+        houseScatDelay[hIdx] = Math.random() * 0.22;
+
+        housePos[i3] = px;
+        housePos[i3 + 1] = py;
+        housePos[i3 + 2] = pz;
+        houseCol[i3] = c[0];
+        houseCol[i3 + 1] = c[1];
+        houseCol[i3 + 2] = c[2];
+        houseSize[hIdx] = pSize;
+        hIdx++;
+      }
+    }
+
+    const housePosAttr = new THREE.BufferAttribute(housePos, 3).setUsage(THREE.DynamicDrawUsage);
+    const houseColAttr = new THREE.BufferAttribute(houseCol, 3).setUsage(THREE.DynamicDrawUsage);
+    const houseSizeAttr = new THREE.BufferAttribute(houseSize, 1).setUsage(THREE.DynamicDrawUsage);
+
+    houseGeo.setAttribute('position', housePosAttr);
+    houseGeo.setAttribute('color', houseColAttr);
+    houseGeo.setAttribute('size', houseSizeAttr);
+    houseGeo.setAttribute('aRotation', new THREE.BufferAttribute(houseRot, 1));
+
+    const housePoints = new THREE.Points(houseGeo, createStarPointsMaterial(1.0));
+    scene.add(housePoints);
+
+    // Gentle rising chimney smoke stars from the 4 cottages
+    const SMOKE_COUNT = 48;
+    const smokeGeo = new THREE.BufferGeometry();
+    const smokePos = new Float32Array(SMOKE_COUNT * 3);
+    const smokeCol = new Float32Array(SMOKE_COUNT * 3);
+    const smokeSize = new Float32Array(SMOKE_COUNT);
+    const smokeRot = new Float32Array(SMOKE_COUNT);
+    const smokeLife = new Float32Array(SMOKE_COUNT);
+    const smokeSpeed = new Float32Array(SMOKE_COUNT);
+    const smokeHouseIdx = new Uint8Array(SMOKE_COUNT);
+
+    for (let i = 0; i < SMOKE_COUNT; i++) {
+      smokeHouseIdx[i] = i % chimneyTops.length;
+      smokeLife[i] = Math.random();
+      smokeSpeed[i] = 0.22 + Math.random() * 0.16;
+      smokeRot[i] = Math.random() * Math.PI;
+      smokeSize[i] = 0.24;
+    }
+
+    const smokePosAttr = new THREE.BufferAttribute(smokePos, 3).setUsage(THREE.DynamicDrawUsage);
+    const smokeColAttr = new THREE.BufferAttribute(smokeCol, 3).setUsage(THREE.DynamicDrawUsage);
+    const smokeSizeAttr = new THREE.BufferAttribute(smokeSize, 1).setUsage(THREE.DynamicDrawUsage);
+
+    smokeGeo.setAttribute('position', smokePosAttr);
+    smokeGeo.setAttribute('color', smokeColAttr);
+    smokeGeo.setAttribute('size', smokeSizeAttr);
+    smokeGeo.setAttribute('aRotation', new THREE.BufferAttribute(smokeRot, 1));
+
+    const smokeMat = createStarPointsMaterial(0.52);
+    const smokePoints = new THREE.Points(smokeGeo, smokeMat);
+    scene.add(smokePoints);
+
+    // =========================================================================
     // 8. GLOWING STAR FLARE TOPPER AT APEX
     // =========================================================================
     const topperGroup = new THREE.Group();
@@ -2486,6 +2750,70 @@
       giftColAttr.needsUpdate = true;
       giftSizeAttr.needsUpdate = true;
 
+      // 4D. Update Single-Story Cottages (Nhà cấp 4) & Chimney Smoke
+      for (let i = 0; i < HOUSE_COUNT; i++) {
+        const i3 = i * 3;
+        let rawS = (sGlobal - houseScatDelay[i]) * invDelaySpan;
+        if (rawS < 0.0) rawS = 0.0;
+        else if (rawS > 1.0) rawS = 1.0;
+        const es = rawS * rawS * (3.0 - 2.0 * rawS);
+
+        if (es <= 0.0001) {
+          housePos[i3] = houseBaseX[i];
+          housePos[i3 + 1] = houseBaseY[i];
+          housePos[i3 + 2] = houseBaseZ[i];
+        } else {
+          const bx = houseBaseX[i];
+          const bz = houseBaseZ[i];
+          const br = Math.hypot(bx, bz);
+          const bAng = Math.atan2(bz, bx);
+          const r = br + (houseScatR[i] - br) * es;
+          const th = bAng + (houseScatTheta[i] - bAng) * es;
+          housePos[i3] = Math.cos(th) * r;
+          housePos[i3 + 1] = houseBaseY[i] + (houseScatY[i] - houseBaseY[i]) * es;
+          housePos[i3 + 2] = Math.sin(th) * r;
+        }
+
+        const isWin = houseIsWindow[i] === 1;
+        const glow = isWin
+          ? 1.15 + 0.18 * Math.sin(elapsed * 3.1 + housePhase[i]) * twinkleAmt
+          : 1.02 + 0.14 * Math.sin(elapsed * 1.8 + housePhase[i]) * twinkleAmt;
+        houseCol[i3] = houseBaseRGB[i3] * glow;
+        houseCol[i3 + 1] = houseBaseRGB[i3 + 1] * glow;
+        houseCol[i3 + 2] = houseBaseRGB[i3 + 2] * glow;
+        houseSize[i] = houseBaseSize[i] * (isWin ? 1.05 + 0.15 * glow : 1.0 + 0.08 * glow) * (1.0 + es * 0.15);
+      }
+      housePosAttr.needsUpdate = true;
+      houseColAttr.needsUpdate = true;
+      houseSizeAttr.needsUpdate = true;
+
+      smokePoints.visible = fireVis > 0.01;
+      if (smokePoints.visible) {
+        smokeMat.uniforms.uOpacity.value = 0.52 * fireVis;
+        for (let i = 0; i < SMOKE_COUNT; i++) {
+          const i3 = i * 3;
+          let life = smokeLife[i] + smokeSpeed[i] * dt;
+          if (life >= 1.0) life -= 1.0;
+          smokeLife[i] = life;
+
+          const top = chimneyTops[smokeHouseIdx[i]];
+          const driftX = Math.sin(elapsed * 1.2 + i) * 0.45 * life + life * 0.35;
+          const driftZ = Math.cos(elapsed * 1.0 + i * 1.3) * 0.45 * life;
+          smokePos[i3] = top.x + driftX;
+          smokePos[i3 + 1] = top.y + life * 2.4;
+          smokePos[i3 + 2] = top.z + driftZ;
+
+          const fade = Math.sin(life * Math.PI) * 0.72;
+          smokeCol[i3] = 0.78 * fade;
+          smokeCol[i3 + 1] = 0.86 * fade;
+          smokeCol[i3 + 2] = 0.96 * fade;
+          smokeSize[i] = (0.22 + 0.28 * life) * fireVis;
+        }
+        smokePosAttr.needsUpdate = true;
+        smokeColAttr.needsUpdate = true;
+        smokeSizeAttr.needsUpdate = true;
+      }
+
       // 5. Update Tree Topper Star Flare (pulsing scale, halo glow & smooth dispersion dissolve)
       topperCurrCrownRGB[0] += (topperTargetCrownRGB[0] - topperCurrCrownRGB[0]) * colorLerp;
       topperCurrCrownRGB[1] += (topperTargetCrownRGB[1] - topperCurrCrownRGB[1]) * colorLerp;
@@ -2498,18 +2826,23 @@
         THREE.SRGBColorSpace
       );
 
-      const crownDissolve = Math.min(1.0, sGlobal * 1.18);
-      const crownSolid = 1.0 - crownDissolve * crownDissolve * (3.0 - 2.0 * crownDissolve);
-      const crownPulse = 1.0 + 0.075 * Math.sin(elapsed * 2.4) + 0.025 * Math.sin(elapsed * 5.3) * twinkleAmt;
+      const crownPulse = 1.0 + 0.085 * Math.sin(elapsed * 2.4) + 0.03 * Math.sin(elapsed * 5.3) * twinkleAmt;
+      const scatterGlowBoost = 1.0 + sGlobal * 0.25;
 
       topperGroup.position.y = TREE_BASE_Y + TREE_HEIGHT + 0.35 - sGlobal * 4.5;
       topperGroup.scale.setScalar(crownPulse);
 
-      const spriteVis = 0.38 + 0.62 * crownSolid;
-      topperFlareSprite.scale.setScalar((4.2 + 0.55 * Math.sin(elapsed * 3.1)) * spriteVis);
-      topperHaloSprite.scale.setScalar((6.0 + 0.75 * Math.sin(elapsed * 2.4)) * spriteVis);
-      topperHaloMat.opacity = (0.54 + 0.16 * Math.sin(elapsed * 2.4)) * spriteVis;
-      topperFlareMat.opacity = 0.95 * (0.45 + 0.55 * crownSolid);
+      // Keep the central golden star radiant and even brighter when dispersed
+      topperFlareMat.color.setRGB(
+        1.0,
+        0.96 - sGlobal * 0.04,
+        0.86 - sGlobal * 0.22,
+        THREE.SRGBColorSpace
+      );
+      topperFlareSprite.scale.setScalar((4.3 + 0.6 * Math.sin(elapsed * 3.1)) * scatterGlowBoost);
+      topperHaloSprite.scale.setScalar((6.2 + 0.85 * Math.sin(elapsed * 2.4)) * scatterGlowBoost);
+      topperHaloMat.opacity = Math.min(1.0, 0.62 + 0.16 * Math.sin(elapsed * 2.4) + sGlobal * 0.26);
+      topperFlareMat.opacity = 1.0;
 
       // 6. Update Ambient Falling Snow (gentle horizontal wind sway & seamless top reset)
       if (snowPoints.visible) {
