@@ -57,377 +57,70 @@
       touch-action: none;
     }
 
-    /* Floating Toggle Button (Show/Hide Panel for Clean View) */
-    #panel-fab {
+    body.in-lobby canvas {
+      cursor: pointer;
+    }
+
+    /* Starry Sky Lobby Prompt */
+    #lobby-overlay {
       position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 25;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 40px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px) saturate(145%);
-      -webkit-backdrop-filter: blur(16px) saturate(145%);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glass-highlight);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.25s ease;
-    }
-
-    #panel-fab:hover {
-      border-color: rgba(253, 230, 138, 0.42);
-      background: rgba(12, 22, 46, 0.78);
-      transform: translateY(-1px);
-    }
-
-    #panel-fab:active {
-      transform: translateY(0);
-    }
-
-    #panel-fab svg {
-      width: 16px;
-      height: 16px;
-      stroke: var(--gold-soft);
-      flex-shrink: 0;
-    }
-
-    /* Glassmorphism Control Panel */
-    #control-panel {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      width: 312px;
-      max-height: calc(100vh - 84px);
-      overflow-y: auto;
-      z-index: 20;
-      padding: 18px;
-      border-radius: 20px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px) saturate(155%);
-      -webkit-backdrop-filter: blur(20px) saturate(155%);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  visibility 0.32s;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
-    }
-
-    #control-panel.collapsed {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(18px) scale(0.96);
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 11px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .panel-title-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .panel-sparkle {
-      color: var(--gold-primary);
-      font-size: 1rem;
-      filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.6));
-    }
-
-    .panel-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.18rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: #fef3c7;
-    }
-
-    .panel-close-btn {
-      height: 28px;
-      padding: 0 10px;
-      gap: 5px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .panel-close-btn:hover {
-      color: #fffbeb;
-      background: rgba(251, 191, 36, 0.16);
-      border-color: rgba(251, 191, 36, 0.4);
-    }
-
-    .section {
-      margin-bottom: 15px;
-    }
-
-    .section:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-label {
-      display: block;
-      font-size: 0.73rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(226, 232, 240, 0.62);
-      margin-bottom: 9px;
-    }
-
-    /* Color Theme Preset Grid */
-    .theme-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .theme-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      background: rgba(255, 255, 255, 0.035);
-      color: rgba(248, 250, 252, 0.86);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s ease;
-    }
-
-    .theme-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .theme-btn.active {
-      background: rgba(251, 191, 36, 0.13);
-      border-color: rgba(251, 191, 36, 0.55);
-      color: #fffbeb;
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.16);
-    }
-
-    .swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      box-shadow: 0 0 8px currentColor;
-    }
-
-    .swatch-classic {
-      background: linear-gradient(135deg, #fffbeb 0%, #fbbf24 55%, #d97706 100%);
-      color: rgba(251, 191, 36, 0.65);
-    }
-
-    .swatch-icy {
-      background: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 55%, #0284c7 100%);
-      color: rgba(56, 189, 248, 0.65);
-    }
-
-    .swatch-cosmic {
-      background: linear-gradient(135deg, #f472b6 0%, #c084fc 50%, #38bdf8 100%);
-      color: rgba(192, 132, 252, 0.65);
-    }
-
-    .swatch-rosegold {
-      background: linear-gradient(135deg, #fff1f2 0%, #fda4af 55%, #fb7185 100%);
-      color: rgba(251, 113, 133, 0.65);
-    }
-
-    /* Sliders */
-    .slider-row {
-      margin-bottom: 11px;
-    }
-
-    .slider-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .slider-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.81rem;
-      margin-bottom: 6px;
-      color: rgba(248, 250, 252, 0.9);
-    }
-
-    .slider-val {
-      font-size: 0.75rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--gold-soft);
-      font-weight: 600;
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      outline: none;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fffbeb, #fbbf24);
-      border: 2px solid rgba(6, 11, 25, 0.7);
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.75);
-      transition: transform 0.15s ease;
-    }
-
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fffbeb, #fbbf24);
-      border: 2px solid rgba(6, 11, 25, 0.7);
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.75);
-      cursor: pointer;
-    }
-
-    /* Toggle Switches */
-    .toggles-list {
+      inset: 0;
+      z-index: 15;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-    }
-
-    .toggle-item {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: rgba(248, 250, 252, 0.9);
-      cursor: pointer;
-      padding: 3px 0;
-    }
-
-    .switch {
-      position: relative;
-      width: 40px;
-      height: 22px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .switch-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: background 0.25s ease, border-color 0.25s ease;
-    }
-
-    .switch-track::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
-    }
-
-    .switch input:checked + .switch-track {
-      background: rgba(251, 191, 36, 0.32);
-      border-color: rgba(251, 191, 36, 0.65);
-    }
-
-    .switch input:checked + .switch-track::after {
-      transform: translateX(18px);
-      background: #fde68a;
-      box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
-    }
-
-    /* Subtle bottom-left interaction hint */
-    .gesture-hint {
-      position: fixed;
-      left: 18px;
-      bottom: 16px;
-      z-index: 8;
-      font-size: 0.72rem;
-      color: rgba(226, 232, 240, 0.42);
+      justify-content: flex-end;
+      padding-bottom: clamp(46px, 11vh, 96px);
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.85s;
     }
 
-    body.clean-view .gesture-hint {
+    #lobby-overlay.hidden {
       opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
     }
 
-    @media (max-width: 640px) {
-      #panel-fab {
-        top: 12px;
-        right: 12px;
-        height: 36px;
-        padding: 0 12px;
-        font-size: 0.75rem;
-      }
+    .lobby-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: rgba(6, 12, 28, 0.42);
+      border: 1px solid rgba(253, 230, 138, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(251, 191, 36, 0.14);
+      animation: lobbyFloat 3.2s ease-in-out infinite;
+    }
 
-      #control-panel {
-        right: 12px;
-        left: 12px;
-        bottom: 12px;
-        width: auto;
-        max-height: 52vh;
-        padding: 15px;
-      }
+    .lobby-star {
+      color: var(--gold-soft);
+      font-size: 1.05rem;
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.9);
+      animation: lobbyPulse 2.1s ease-in-out infinite;
+    }
 
-      .gesture-hint {
-        display: none;
-      }
+    .lobby-text {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-size: clamp(0.84rem, 2.6vw, 0.96rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #fef3c7;
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+    }
+
+    @keyframes lobbyFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes lobbyPulse {
+      0%, 100% { opacity: 0.65; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.18); }
     }
   </style>
 
@@ -441,113 +134,17 @@
     }
   </script>
 </head>
-<body>
+<body class="in-lobby">
   <!-- Fullscreen 3D Viewport -->
   <div id="canvas-container"></div>
 
-  <!-- Show/Hide Control Panel Button -->
-  <button id="panel-fab" type="button" aria-expanded="true" aria-controls="control-panel" title="Ẩn hoặc hiện bảng điều khiển">
-    <svg id="fab-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="3"></circle>
-      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-    </svg>
-    <span id="fab-label">Ẩn bảng</span>
-  </button>
-
-  <!-- Collapsible Glassmorphism Control Panel -->
-  <aside id="control-panel" aria-label="Bảng điều khiển cây thông">
-    <div class="panel-header">
-      <div class="panel-title-group">
-        <span class="panel-sparkle">✦</span>
-        <h2 class="panel-title">Tùy Chỉnh Ánh Sao</h2>
-      </div>
-      <button class="panel-close-btn" id="panel-close" type="button" title="Thu nhỏ / Ẩn bảng điều khiển" aria-label="Thu nhỏ bảng điều khiển">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 9l6 6 6-6"></path>
-        </svg>
-        <span>Thu nhỏ</span>
-      </button>
+  <!-- Starry Sky Lobby Prompt -->
+  <div id="lobby-overlay" aria-live="polite">
+    <div class="lobby-pill">
+      <span class="lobby-star">✦</span>
+      <span class="lobby-text">Chạm vào bầu trời sao để bắt đầu</span>
     </div>
-
-    <!-- Color Themes -->
-    <div class="section">
-      <span class="section-label">Bảng màu</span>
-      <div class="theme-grid" role="radiogroup" aria-label="Bảng màu lá thông">
-        <button class="theme-btn active" type="button" data-theme="classic">
-          <span class="swatch swatch-classic"></span>
-          <span>Vàng Cổ Điển</span>
-        </button>
-        <button class="theme-btn" type="button" data-theme="icy">
-          <span class="swatch swatch-icy"></span>
-          <span>Xanh Băng Giá</span>
-        </button>
-        <button class="theme-btn" type="button" data-theme="cosmic">
-          <span class="swatch swatch-cosmic"></span>
-          <span>Vũ Trụ Đa Sắc</span>
-        </button>
-        <button class="theme-btn" type="button" data-theme="rosegold">
-          <span class="swatch swatch-rosegold"></span>
-          <span>Vàng Hồng</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Sliders -->
-    <div class="section">
-      <span class="section-label">Hiệu ứng chuyển động</span>
-      <div class="slider-row">
-        <div class="slider-header">
-          <label for="slider-scatter">Độ phân tán sao</label>
-          <span class="slider-val" id="val-scatter">0%</span>
-        </div>
-        <input id="slider-scatter" type="range" min="0" max="1" step="0.01" value="0" />
-      </div>
-      <div class="slider-row">
-        <div class="slider-header">
-          <label for="slider-rotation">Tốc độ xoay</label>
-          <span class="slider-val" id="val-rotation">1.0x</span>
-        </div>
-        <input id="slider-rotation" type="range" min="0" max="2.5" step="0.05" value="1.0" />
-      </div>
-      <div class="slider-row">
-        <div class="slider-header">
-          <label for="slider-twinkle">Độ lấp lánh</label>
-          <span class="slider-val" id="val-twinkle">100%</span>
-        </div>
-        <input id="slider-twinkle" type="range" min="0" max="2" step="0.05" value="1.0" />
-      </div>
-    </div>
-
-    <!-- Toggles -->
-    <div class="section">
-      <span class="section-label">Ánh sáng &amp; Không gian</span>
-      <div class="toggles-list">
-        <label class="toggle-item" for="toggle-ornaments">
-          <span>Đèn nháy xanh đỏ</span>
-          <span class="switch">
-            <input id="toggle-ornaments" type="checkbox" checked />
-            <span class="switch-track"></span>
-          </span>
-        </label>
-        <label class="toggle-item" for="toggle-snow">
-          <span>Tuyết rơi</span>
-          <span class="switch">
-            <input id="toggle-snow" type="checkbox" checked />
-            <span class="switch-track"></span>
-          </span>
-        </label>
-        <label class="toggle-item" for="toggle-autorotate">
-          <span>Tự động xoay</span>
-          <span class="switch">
-            <input id="toggle-autorotate" type="checkbox" checked />
-            <span class="switch-track"></span>
-          </span>
-        </label>
-      </div>
-    </div>
-  </aside>
-
-  <div class="gesture-hint">Kéo để xoay 360° • Lăn chuột hoặc bấm đúp màn hình để phân rã / hợp thành cây thông</div>
+  </div>
 
   <script type="module">
     import * as THREE from 'three';
@@ -558,8 +155,13 @@
     // =========================================================================
     const state = {
       theme: 'classic',
-      scatter: 0.0,
-      scatterTarget: 0.0,
+      inLobby: true,
+      lobbyMix: 1.0,
+      introActive: false,
+      introTime: 0.0,
+      scatter: 1.0,
+      scatterTarget: 1.0,
+      scatterRate: 6.5,
       rotationSpeed: 1.0,
       twinkleIntensity: 1.0,
       ornamentsEnabled: true,
@@ -632,13 +234,20 @@
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
 
+    function getBaseCameraDist(aspect) {
+      if (aspect >= 1.0) return 25.5;
+      return Math.min(44.0, 25.5 + (1.0 - aspect) * 32.0);
+    }
+
+    let baseCamDist = getBaseCameraDist(window.innerWidth / window.innerHeight);
+
     const camera = new THREE.PerspectiveCamera(
       46,
       window.innerWidth / window.innerHeight,
       0.1,
-      180
+      200
     );
-    camera.position.set(0, 2.0, 25.5);
+    camera.position.set(0, 2.6, baseCamDist + 6.0);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -656,11 +265,11 @@
     controls.dampingFactor = 0.05;
     controls.enablePan = false;
     controls.enableZoom = false; // Mouse wheel & pinch control star dispersion / tree convergence
-    controls.minDistance = 25.5;
-    controls.maxDistance = 25.5;
+    controls.minDistance = baseCamDist;
+    controls.maxDistance = baseCamDist;
     controls.minPolarAngle = Math.PI * 0.12;
     controls.maxPolarAngle = Math.PI * 0.55;
-    controls.autoRotate = true;
+    controls.autoRotate = false; // Keep starry sky still in lobby until user taps to begin
     controls.autoRotateSpeed = 0.75;
 
     // =========================================================================
@@ -763,12 +372,13 @@
       uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
     };
 
-    function createStarPointsMaterial(opacityScale = 1.0) {
+    function createStarPointsMaterial(opacityScale = 1.0, fogFar = 98.0) {
       return new THREE.ShaderMaterial({
         uniforms: {
           uMap: starShaderUniforms.uMap,
           uPixelRatio: starShaderUniforms.uPixelRatio,
-          uOpacity: { value: opacityScale }
+          uOpacity: { value: opacityScale },
+          uFogFar: { value: fogFar }
         },
         vertexShader: /* glsl */ `
           #ifndef USE_COLOR
@@ -780,6 +390,7 @@
           varying float vRot;
           varying float vFog;
           uniform float uPixelRatio;
+          uniform float uFogFar;
 
           void main() {
             vColor = color;
@@ -788,7 +399,7 @@
             float dist = max(-mvPosition.z, 1.0);
             gl_PointSize = clamp(size * uPixelRatio * (680.0 / dist), 2.0, 160.0);
             // Subtle depth attenuation for distant particles
-            vFog = smoothstep(78.0, 14.0, dist);
+            vFog = smoothstep(uFogFar, 14.0, dist);
             gl_Position = projectionMatrix * mvPosition;
           }
         `,
@@ -1731,13 +1342,15 @@
     // 7D. COZY SINGLE-STORY COTTAGES (NHÀ CẤP 4) AROUND THE SNOWY CLEARING
     // =========================================================================
     const COTTAGES = [
-      { cx: -9.6,  cz: -6.2, w: 4.0, h: 2.20, d: 2.9, roofH: 1.50, wallCol: hexToRgb('#f1f5f9'), roofCol: hexToRgb('#ea580c') },
-      { cx: 9.4,   cz: -7.2, w: 3.7, h: 2.10, d: 2.7, roofH: 1.40, wallCol: hexToRgb('#e2e8f0'), roofCol: hexToRgb('#dc2626') },
-      { cx: -11.4, cz: 3.8,  w: 3.6, h: 2.05, d: 2.6, roofH: 1.35, wallCol: hexToRgb('#fef3c7'), roofCol: hexToRgb('#d97706') },
-      { cx: 12.2,  cz: -1.2, w: 3.8, h: 2.15, d: 2.8, roofH: 1.45, wallCol: hexToRgb('#f8fafc'), roofCol: hexToRgb('#c2410c') }
+      { cx: -9.6,  cz: -6.2, w: 4.0, h: 2.20, d: 2.9, roofH: 1.50, wallCol: hexToRgb('#f8fafc'), roofCol: hexToRgb('#f97316') },
+      { cx: 9.4,   cz: -7.2, w: 3.7, h: 2.10, d: 2.7, roofH: 1.40, wallCol: hexToRgb('#f1f5f9'), roofCol: hexToRgb('#ef4444') },
+      { cx: -11.4, cz: 3.8,  w: 3.6, h: 2.05, d: 2.6, roofH: 1.35, wallCol: hexToRgb('#fef3c7'), roofCol: hexToRgb('#f59e0b') },
+      { cx: 12.2,  cz: -1.2, w: 3.8, h: 2.15, d: 2.8, roofH: 1.45, wallCol: hexToRgb('#ffffff'), roofCol: hexToRgb('#ea580c') },
+      { cx: -4.6,  cz: 11.2, w: 3.7, h: 2.10, d: 2.7, roofH: 1.40, wallCol: hexToRgb('#f8fafc'), roofCol: hexToRgb('#dc2626') },
+      { cx: 5.8,   cz: 10.8, w: 3.8, h: 2.15, d: 2.75, roofH: 1.45, wallCol: hexToRgb('#fef3c7'), roofCol: hexToRgb('#f97316') }
     ];
 
-    const HOUSE_PER_UNIT = 720;
+    const HOUSE_PER_UNIT = 1050;
     const HOUSE_COUNT = COTTAGES.length * HOUSE_PER_UNIT;
     const houseGeo = new THREE.BufferGeometry();
     const housePos = new Float32Array(HOUSE_COUNT * 3);
@@ -1795,7 +1408,7 @@
         let pSize = 0.32 + Math.random() * 0.14;
         let isWin = 0;
 
-        if (k < 210) {
+        if (k < 300) {
           // 1. Dense walls & triangular gable ends
           const wall = k % 4;
           if (wall === 0) {
@@ -1813,14 +1426,14 @@
             const maxGableY = hs.h + hs.roofH * (1.0 - Math.abs(lz) / hd);
             ly = Math.random() * maxGableY;
           }
-          pSize = 0.28 + Math.random() * 0.12;
-        } else if (k < 360) {
+          pSize = 0.34 + Math.random() * 0.14;
+        } else if (k < 525) {
           // 2. Evenly-spaced razor-sharp architectural outlines (pillars, base, ridge, eaves, rafters)
-          const edgeIdx = k - 210;
+          const edgeIdx = k - 300;
           const numEdges = 15;
           const edge = edgeIdx % numEdges;
           const step = Math.floor(edgeIdx / numEdges);
-          const stepsPerEdge = Math.floor(150 / numEdges);
+          const stepsPerEdge = Math.floor(225 / numEdges);
           const t = (step + 0.5) / stepsPerEdge;
 
           if (edge < 4) {
@@ -1856,23 +1469,23 @@
             ly = hs.h + hs.roofH * (1.0 - t) - t * 0.08;
             c = SNOW_ROOF_COL;
           }
-          pSize = 0.36 + Math.random() * 0.12;
-        } else if (k < 550) {
+          pSize = 0.44 + Math.random() * 0.12;
+        } else if (k < 835) {
           // 3. Dense 2-slope pitched tiled roof (mái dốc cấp 4) + bright snow layer
           const slopeSign = k % 2 === 0 ? 1 : -1;
           const u = Math.random();
           lx = (Math.random() - 0.5) * (eaveX * 2.0);
           lz = slopeSign * u * eaveZ;
-          const isSnowLayer = Math.random() < 0.52;
+          const isSnowLayer = Math.random() < 0.50;
           ly = hs.h + hs.roofH * (1.0 - u) - u * 0.08 + (isSnowLayer ? 0.07 : 0.0);
           c = isSnowLayer ? SNOW_ROOF_COL : hs.roofCol;
-          pSize = isSnowLayer ? 0.34 + Math.random() * 0.14 : 0.32 + Math.random() * 0.14;
-        } else if (k < 660) {
+          pSize = isSnowLayer ? 0.40 + Math.random() * 0.14 : 0.38 + Math.random() * 0.14;
+        } else if (k < 975) {
           // 4. Bright warm glowing windows (front left, front right & side windows)
           isWin = 1;
           const winIdx = k % 4;
-          const winW = 0.68;
-          const winH = 0.64;
+          const winW = 0.72;
+          const winH = 0.68;
           const winY = hs.h * 0.45 + (Math.random() - 0.5) * winH;
           if (winIdx === 0 || winIdx === 1) {
             const sideX = winIdx === 0 ? -hs.w * 0.29 : hs.w * 0.29;
@@ -1885,31 +1498,31 @@
             ly = winY;
             lz = (Math.random() - 0.5) * winW;
           }
-          c = Math.random() < 0.42 ? WINDOW_CORE_COL : WINDOW_GLOW_COL;
-          pSize = 0.40 + Math.random() * 0.18;
-        } else if (k < 698) {
+          c = Math.random() < 0.45 ? WINDOW_CORE_COL : WINDOW_GLOW_COL;
+          pSize = 0.46 + Math.random() * 0.18;
+        } else if (k < 1025) {
           // 5. Front wooden door + bright glowing porch lantern
-          if (k >= 695) {
+          if (k >= 1020) {
             lx = (Math.random() - 0.5) * 0.08;
             ly = hs.h * 0.80;
             lz = hd + 0.10;
             c = WINDOW_CORE_COL;
-            pSize = 0.52;
+            pSize = 0.56;
             isWin = 1;
           } else {
-            lx = (Math.random() - 0.5) * 0.66;
+            lx = (Math.random() - 0.5) * 0.68;
             ly = Math.random() * (hs.h * 0.68);
             lz = hd + 0.04;
             c = DOOR_WOOD_COL;
-            pSize = 0.32 + Math.random() * 0.12;
+            pSize = 0.36 + Math.random() * 0.12;
           }
         } else {
           // 6. Roof brick chimney
-          lx = chimLX + (Math.random() - 0.5) * 0.38;
-          lz = chimLZ + (Math.random() - 0.5) * 0.38;
-          ly = hs.h + hs.roofH * 0.72 + Math.random() * 0.86;
+          lx = chimLX + (Math.random() - 0.5) * 0.40;
+          lz = chimLZ + (Math.random() - 0.5) * 0.40;
+          ly = hs.h + hs.roofH * 0.72 + Math.random() * 0.88;
           c = CHIMNEY_COL;
-          pSize = 0.30 + Math.random() * 0.12;
+          pSize = 0.34 + Math.random() * 0.12;
         }
 
         const px = hs.cx + lx * cosY + lz * sinY;
@@ -1956,11 +1569,11 @@
     houseGeo.setAttribute('size', houseSizeAttr);
     houseGeo.setAttribute('aRotation', new THREE.BufferAttribute(houseRot, 1));
 
-    const housePoints = new THREE.Points(houseGeo, createStarPointsMaterial(1.0));
+    const housePoints = new THREE.Points(houseGeo, createStarPointsMaterial(1.0, 175.0));
     scene.add(housePoints);
 
-    // Gentle rising chimney smoke stars from the 4 cottages
-    const SMOKE_COUNT = 48;
+    // Gentle rising chimney smoke stars from all cottages
+    const SMOKE_COUNT = COTTAGES.length * 12;
     const smokeGeo = new THREE.BufferGeometry();
     const smokePos = new Float32Array(SMOKE_COUNT * 3);
     const smokeCol = new Float32Array(SMOKE_COUNT * 3);
@@ -1990,6 +1603,470 @@
     const smokeMat = createStarPointsMaterial(0.52);
     const smokePoints = new THREE.Points(smokeGeo, smokeMat);
     scene.add(smokePoints);
+
+    // =========================================================================
+    // 7E. FESTIVE RED & WHITE CANDY CANES BESIDE THE COTTAGES (~1,240 STARS)
+    // =========================================================================
+    const CANDY_CANES = [];
+    for (let cIdx = 0; cIdx < COTTAGES.length; cIdx++) {
+      const hs = COTTAGES[cIdx];
+      const yaw = Math.atan2(-hs.cx, -hs.cz);
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+
+      // Pair of candy canes flanking the front sides of each cottage
+      for (let side = -1; side <= 1; side += 2) {
+        const localX = side * (hs.w * 0.5 + 0.85);
+        const localZ = hs.d * 0.5 + 0.55;
+        CANDY_CANES.push({
+          cx: hs.cx + localX * cosY + localZ * sinY,
+          cz: hs.cz - localX * sinY + localZ * cosY,
+          yaw: yaw + side * 0.45,
+          tilt: side * 0.11,
+          stemH: 1.95 + ((cIdx + (side > 0 ? 1 : 0)) % 2) * 0.28,
+          hookR: 0.48,
+          tubeR: 0.145
+        });
+      }
+    }
+
+    const CANDY_PER_CANE = 155;
+    const CANDY_COUNT = CANDY_CANES.length * CANDY_PER_CANE;
+    const candyGeo = new THREE.BufferGeometry();
+    const candyPos = new Float32Array(CANDY_COUNT * 3);
+    const candyCol = new Float32Array(CANDY_COUNT * 3);
+    const candySize = new Float32Array(CANDY_COUNT);
+    const candyRot = new Float32Array(CANDY_COUNT);
+
+    const candyBaseX = new Float32Array(CANDY_COUNT);
+    const candyBaseY = new Float32Array(CANDY_COUNT);
+    const candyBaseZ = new Float32Array(CANDY_COUNT);
+    const candyBaseRGB = new Float32Array(CANDY_COUNT * 3);
+    const candyBaseSize = new Float32Array(CANDY_COUNT);
+    const candyPhase = new Float32Array(CANDY_COUNT);
+    const candyScatR = new Float32Array(CANDY_COUNT);
+    const candyScatY = new Float32Array(CANDY_COUNT);
+    const candyScatTheta = new Float32Array(CANDY_COUNT);
+    const candyScatDelay = new Float32Array(CANDY_COUNT);
+
+    const CANDY_RED = hexToRgb('#ff1e42');
+    const CANDY_WHITE = hexToRgb('#fff8f8');
+
+    let ccIdx = 0;
+    for (let j = 0; j < CANDY_CANES.length; j++) {
+      const cane = CANDY_CANES[j];
+      const cosY = Math.cos(cane.yaw);
+      const sinY = Math.sin(cane.yaw);
+      const cosT = Math.cos(cane.tilt);
+      const sinT = Math.sin(cane.tilt);
+      const baseY = GROUND_Y + 0.06;
+
+      for (let k = 0; k < CANDY_PER_CANE; k++) {
+        // Stratified progression along the candy cane centerline (stem + J-hook)
+        const s = (k + Math.random() * 0.8) / CANDY_PER_CANE;
+        let cx2 = 0;
+        let cy2 = 0;
+        let nx = 1;
+        let ny = 0;
+
+        if (s <= 0.66) {
+          // Straight stem
+          const t = s / 0.66;
+          cx2 = 0;
+          cy2 = t * cane.stemH;
+          nx = 1;
+          ny = 0;
+        } else {
+          // Semicircular top J-hook curving smoothly over & down
+          const t = (s - 0.66) / 0.34;
+          const a = Math.PI * (1.0 - t * 1.08); // PI -> -0.08 * PI
+          cx2 = cane.hookR + Math.cos(a) * cane.hookR;
+          cy2 = cane.stemH + Math.sin(a) * cane.hookR;
+          nx = Math.cos(a);
+          ny = Math.sin(a);
+        }
+
+        const phi = (k * GOLDEN_ANGLE) % (Math.PI * 2.0);
+        const rSurf = cane.tubeR * (0.84 + 0.16 * Math.random());
+        const rawX = cx2 + nx * Math.cos(phi) * rSurf;
+        const rawY = cy2 + ny * Math.cos(phi) * rSurf;
+        const rawZ = Math.sin(phi) * rSurf;
+
+        // Apply slight jaunty lean (tilt in local XY plane)
+        const lx = rawX * cosT - rawY * sinT;
+        const ly = rawX * sinT + rawY * cosT;
+        const lz = rawZ;
+
+        // Rotate by yaw and translate to cottage side
+        const px = cane.cx + lx * cosY + lz * sinY;
+        const pz = cane.cz - lx * sinY + lz * cosY;
+        const py = baseY + Math.max(0.02, ly);
+
+        // Helical barber-pole red & white stripes wrapping along the cane
+        const stripePhase = (s * 13.0 + phi / (Math.PI * 2.0)) % 1.0;
+        const isRed = stripePhase < 0.44;
+        const c = isRed ? CANDY_RED : CANDY_WHITE;
+        const pSize = isRed ? 0.32 + Math.random() * 0.10 : 0.30 + Math.random() * 0.10;
+
+        const i3 = ccIdx * 3;
+        candyBaseX[ccIdx] = px;
+        candyBaseY[ccIdx] = py;
+        candyBaseZ[ccIdx] = pz;
+        candyBaseRGB[i3] = c[0];
+        candyBaseRGB[i3 + 1] = c[1];
+        candyBaseRGB[i3 + 2] = c[2];
+        candyBaseSize[ccIdx] = pSize;
+        candyPhase[ccIdx] = Math.random() * Math.PI * 2.0;
+        candyRot[ccIdx] = (Math.random() - 0.5) * 0.2;
+
+        const uScat = Math.random() * 2.0 - 1.0;
+        const sinPolar = Math.sqrt(Math.max(0.0, 1.0 - uScat * uScat));
+        const rad3D = 5.0 + 19.0 * Math.pow(Math.random(), 0.65);
+        candyScatR[ccIdx] = Math.max(1.0, rad3D * sinPolar);
+        candyScatY[ccIdx] = -1.2 + rad3D * uScat * 0.68;
+        candyScatTheta[ccIdx] = Math.atan2(pz, px) + 1.2 + Math.random() * 2.1;
+        candyScatDelay[ccIdx] = Math.random() * 0.22;
+
+        candyPos[i3] = px;
+        candyPos[i3 + 1] = py;
+        candyPos[i3 + 2] = pz;
+        candyCol[i3] = c[0];
+        candyCol[i3 + 1] = c[1];
+        candyCol[i3 + 2] = c[2];
+        candySize[ccIdx] = pSize;
+        ccIdx++;
+      }
+    }
+
+    const candyPosAttr = new THREE.BufferAttribute(candyPos, 3).setUsage(THREE.DynamicDrawUsage);
+    const candyColAttr = new THREE.BufferAttribute(candyCol, 3).setUsage(THREE.DynamicDrawUsage);
+    const candySizeAttr = new THREE.BufferAttribute(candySize, 1).setUsage(THREE.DynamicDrawUsage);
+
+    candyGeo.setAttribute('position', candyPosAttr);
+    candyGeo.setAttribute('color', candyColAttr);
+    candyGeo.setAttribute('size', candySizeAttr);
+    candyGeo.setAttribute('aRotation', new THREE.BufferAttribute(candyRot, 1));
+
+    const candyPoints = new THREE.Points(candyGeo, createStarPointsMaterial(0.98));
+    scene.add(candyPoints);
+
+    // =========================================================================
+    // 7F. SNOW-DUSTED MINI PINE TREES BESIDE THE COTTAGES (~1,440 STARS)
+    // =========================================================================
+    const VILLAGE_PINES = [];
+    for (let cIdx = 0; cIdx < COTTAGES.length; cIdx++) {
+      const hs = COTTAGES[cIdx];
+      const yaw = Math.atan2(-hs.cx, -hs.cz);
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+
+      // 2 snow-dusted pine trees flanking the side/back of each cottage
+      const placements = [
+        { lx: -(hs.w * 0.5 + 1.9), lz: -hs.d * 0.35, h: 3.9 + (cIdx % 2) * 0.65, r: 1.32 },
+        { lx: hs.w * 0.5 + 1.85,   lz: -hs.d * 0.65, h: 3.3 + ((cIdx + 1) % 2) * 0.55, r: 1.15 }
+      ];
+      for (let p = 0; p < placements.length; p++) {
+        const pl = placements[p];
+        VILLAGE_PINES.push({
+          cx: hs.cx + pl.lx * cosY + pl.lz * sinY,
+          cz: hs.cz - pl.lx * sinY + pl.lz * cosY,
+          height: pl.h,
+          baseR: pl.r,
+          trunkH: pl.h * 0.24
+        });
+      }
+    }
+
+    const PINE_PER_TREE = 180;
+    const PINE_COUNT = VILLAGE_PINES.length * PINE_PER_TREE;
+    const pineGeo = new THREE.BufferGeometry();
+    const pinePos = new Float32Array(PINE_COUNT * 3);
+    const pineCol = new Float32Array(PINE_COUNT * 3);
+    const pineSize = new Float32Array(PINE_COUNT);
+    const pineRot = new Float32Array(PINE_COUNT);
+
+    const pineBaseX = new Float32Array(PINE_COUNT);
+    const pineBaseY = new Float32Array(PINE_COUNT);
+    const pineBaseZ = new Float32Array(PINE_COUNT);
+    const pineBaseRGB = new Float32Array(PINE_COUNT * 3);
+    const pineBaseSize = new Float32Array(PINE_COUNT);
+    const pinePhase = new Float32Array(PINE_COUNT);
+    const pineScatR = new Float32Array(PINE_COUNT);
+    const pineScatY = new Float32Array(PINE_COUNT);
+    const pineScatTheta = new Float32Array(PINE_COUNT);
+    const pineScatDelay = new Float32Array(PINE_COUNT);
+
+    const PINE_GREENS = [hexToRgb('#10b981'), hexToRgb('#059669'), hexToRgb('#34d399')];
+    const PINE_SNOW = hexToRgb('#f0f9ff');
+    const PINE_TRUNK = [hexToRgb('#92400e'), hexToRgb('#b45309')];
+
+    let pIdx = 0;
+    for (let tIdx = 0; tIdx < VILLAGE_PINES.length; tIdx++) {
+      const tree = VILLAGE_PINES[tIdx];
+      const baseY = GROUND_Y + 0.06;
+      const canopyH = tree.height - tree.trunkH;
+
+      for (let k = 0; k < PINE_PER_TREE; k++) {
+        let px = tree.cx;
+        let py = baseY;
+        let pz = tree.cz;
+        let c = PINE_GREENS[0];
+        let pSize = 0.28 + Math.random() * 0.14;
+
+        if (k < 28) {
+          // Small woody trunk
+          const h = Math.random();
+          const ang = Math.random() * Math.PI * 2.0;
+          const rLocal = (0.18 * (1.0 - h * 0.45)) * (0.5 + 0.5 * Math.random());
+          px = tree.cx + Math.cos(ang) * rLocal;
+          pz = tree.cz + Math.sin(ang) * rLocal;
+          py = baseY + h * (tree.trunkH + 0.25);
+          c = PINE_TRUNK[k % 2];
+          pSize = 0.25 + Math.random() * 0.12;
+        } else {
+          // 5 tiered evergreen pine boughs with snow-frosted tips
+          const hNorm = 1.0 - Math.pow(Math.random(), 0.62);
+          const tierScallop = 1.0 + 0.14 * Math.sin(hNorm * Math.PI * 2.0 * 5.0);
+          const maxR = tree.baseR * Math.pow(1.0 - hNorm, 0.92) * tierScallop;
+          const ang = Math.random() * Math.PI * 2.0;
+          const radialFrac = 0.35 + 0.65 * Math.sqrt(Math.random());
+          const rLocal = Math.max(0.03, maxR * radialFrac);
+
+          px = tree.cx + Math.cos(ang) * rLocal;
+          pz = tree.cz + Math.sin(ang) * rLocal;
+          py = baseY + tree.trunkH + hNorm * canopyH;
+
+          // Snow dusting near outer upper tips of each bough tier
+          const isSnowTip = radialFrac > 0.76 && Math.random() < 0.42;
+          c = isSnowTip ? PINE_SNOW : PINE_GREENS[k % PINE_GREENS.length];
+          pSize = isSnowTip ? 0.32 + Math.random() * 0.14 : 0.27 + Math.random() * 0.14;
+        }
+
+        const i3 = pIdx * 3;
+        pineBaseX[pIdx] = px;
+        pineBaseY[pIdx] = py;
+        pineBaseZ[pIdx] = pz;
+        pineBaseRGB[i3] = c[0];
+        pineBaseRGB[i3 + 1] = c[1];
+        pineBaseRGB[i3 + 2] = c[2];
+        pineBaseSize[pIdx] = pSize;
+        pinePhase[pIdx] = Math.random() * Math.PI * 2.0;
+        pineRot[pIdx] = (Math.random() - 0.5) * 0.25;
+
+        const uScat = Math.random() * 2.0 - 1.0;
+        const sinPolar = Math.sqrt(Math.max(0.0, 1.0 - uScat * uScat));
+        const rad3D = 5.5 + 19.5 * Math.pow(Math.random(), 0.64);
+        pineScatR[pIdx] = Math.max(1.2, rad3D * sinPolar);
+        pineScatY[pIdx] = -1.0 + rad3D * uScat * 0.7;
+        pineScatTheta[pIdx] = Math.atan2(pz, px) + 1.1 + Math.random() * 2.1;
+        pineScatDelay[pIdx] = Math.random() * 0.22;
+
+        pinePos[i3] = px;
+        pinePos[i3 + 1] = py;
+        pinePos[i3 + 2] = pz;
+        pineCol[i3] = c[0];
+        pineCol[i3 + 1] = c[1];
+        pineCol[i3 + 2] = c[2];
+        pineSize[pIdx] = pSize;
+        pIdx++;
+      }
+    }
+
+    const pinePosAttr = new THREE.BufferAttribute(pinePos, 3).setUsage(THREE.DynamicDrawUsage);
+    const pineColAttr = new THREE.BufferAttribute(pineCol, 3).setUsage(THREE.DynamicDrawUsage);
+    const pineSizeAttr = new THREE.BufferAttribute(pineSize, 1).setUsage(THREE.DynamicDrawUsage);
+
+    pineGeo.setAttribute('position', pinePosAttr);
+    pineGeo.setAttribute('color', pineColAttr);
+    pineGeo.setAttribute('size', pineSizeAttr);
+    pineGeo.setAttribute('aRotation', new THREE.BufferAttribute(pineRot, 1));
+
+    const pinePoints = new THREE.Points(pineGeo, createStarPointsMaterial(0.95));
+    scene.add(pinePoints);
+
+    // =========================================================================
+    // 7G. LIVELY DANCING GINGERBREAD MEN AROUND THE VILLAGE (~1,150 STARS)
+    // =========================================================================
+    const GINGER_MEN = [
+      { cx: 0.75,  cz: 4.55,  yaw: 0.12,  scale: 1.05, phase: 0.0,  speed: 3.3 },
+      { cx: -3.55, cz: 3.35,  yaw: 0.58,  scale: 0.96, phase: 1.2,  speed: 3.6 },
+      { cx: 7.45,  cz: 4.95,  yaw: -2.25, scale: 0.98, phase: 2.3,  speed: 3.1 },
+      { cx: -6.75, cz: -2.15, yaw: 1.32,  scale: 1.00, phase: 3.5,  speed: 3.5 },
+      { cx: 7.65,  cz: -3.65, yaw: -1.15, scale: 0.95, phase: 4.7,  speed: 3.4 }
+    ];
+
+    const GINGER_PER_MAN = 230;
+    const GINGER_COUNT = GINGER_MEN.length * GINGER_PER_MAN;
+    const gingerGeo = new THREE.BufferGeometry();
+    const gingerPos = new Float32Array(GINGER_COUNT * 3);
+    const gingerCol = new Float32Array(GINGER_COUNT * 3);
+    const gingerSize = new Float32Array(GINGER_COUNT);
+    const gingerRot = new Float32Array(GINGER_COUNT);
+
+    // Local coordinates stored per-particle so each gingerbread man can hop & waddle joyfully!
+    const gingerLocalX = new Float32Array(GINGER_COUNT);
+    const gingerLocalY = new Float32Array(GINGER_COUNT);
+    const gingerLocalZ = new Float32Array(GINGER_COUNT);
+    const gingerManIdx = new Uint8Array(GINGER_COUNT);
+    const gingerBaseRGB = new Float32Array(GINGER_COUNT * 3);
+    const gingerBaseSize = new Float32Array(GINGER_COUNT);
+    const gingerPhase = new Float32Array(GINGER_COUNT);
+    const gingerIsIcing = new Uint8Array(GINGER_COUNT);
+    const gingerScatR = new Float32Array(GINGER_COUNT);
+    const gingerScatY = new Float32Array(GINGER_COUNT);
+    const gingerScatTheta = new Float32Array(GINGER_COUNT);
+    const gingerScatDelay = new Float32Array(GINGER_COUNT);
+
+    const GINGER_COOKIE = [hexToRgb('#d98a36'), hexToRgb('#c67c32'), hexToRgb('#e09a47')];
+    const GINGER_ICING = hexToRgb('#ffffff');
+
+    let gmIdx = 0;
+    for (let m = 0; m < GINGER_MEN.length; m++) {
+      const gm = GINGER_MEN[m];
+      const sc = gm.scale;
+      const cosY = Math.cos(gm.yaw);
+      const sinY = Math.sin(gm.yaw);
+      const baseY = GROUND_Y + 0.08;
+
+      for (let k = 0; k < GINGER_PER_MAN; k++) {
+        let lx = 0;
+        let ly = 0;
+        let lz = (Math.random() - 0.5) * 0.16;
+        let c = GINGER_COOKIE[k % GINGER_COOKIE.length];
+        let pSize = 0.28 + Math.random() * 0.10;
+        let isIce = 0;
+
+        if (k < 46) {
+          // 1. Round Cookie Head
+          const a = Math.random() * Math.PI * 2.0;
+          const rad = Math.sqrt(Math.random()) * 0.27;
+          lx = Math.cos(a) * rad;
+          ly = 1.24 + Math.sin(a) * rad;
+        } else if (k < 96) {
+          // 2. Rounded Torso
+          lx = (Math.random() - 0.5) * 0.44;
+          ly = 0.52 + Math.random() * 0.48;
+        } else if (k < 134) {
+          // 3. Outstretched Left & Right Arms
+          const side = k % 2 === 0 ? 1 : -1;
+          const t = Math.random();
+          const a = Math.random() * Math.PI * 2.0;
+          const rad = Math.sqrt(Math.random()) * 0.11;
+          lx = side * (0.20 + t * 0.36) + Math.cos(a) * rad * 0.5;
+          ly = 0.90 - t * 0.10 + Math.sin(a) * rad;
+        } else if (k < 176) {
+          // 4. Playful Left & Right Legs
+          const side = k % 2 === 0 ? 1 : -1;
+          const t = Math.random();
+          const a = Math.random() * Math.PI * 2.0;
+          const rad = Math.sqrt(Math.random()) * 0.12;
+          lx = side * (0.12 + t * 0.22) + Math.cos(a) * rad;
+          ly = 0.52 - t * 0.42 + Math.sin(a) * rad * 0.5;
+        } else if (k < 186) {
+          // 5. Crisp White Icing Eyes (front & back)
+          isIce = 1;
+          const side = k % 2 === 0 ? 1 : -1;
+          const faceSign = k < 181 ? 1 : -1;
+          lx = side * 0.10 + (Math.random() - 0.5) * 0.03;
+          ly = 1.30 + (Math.random() - 0.5) * 0.03;
+          lz = faceSign * 0.11;
+          c = GINGER_ICING;
+          pSize = 0.32;
+        } else if (k < 198) {
+          // 6. Crisp White Icing Smiling Mouth
+          isIce = 1;
+          const idx = k - 186;
+          const faceSign = idx < 6 ? 1 : -1;
+          const t = ((idx % 6) / 5.0) * 2.0 - 1.0; // -1 to +1
+          lx = t * 0.11;
+          ly = 1.15 - (1.0 - t * t) * 0.055;
+          lz = faceSign * 0.11;
+          c = GINGER_ICING;
+          pSize = 0.25;
+        } else if (k < 210) {
+          // 7. Three White Icing Buttons down the chest
+          isIce = 1;
+          const idx = k - 198;
+          const btn = idx % 3;
+          const faceSign = idx < 6 ? 1 : -1;
+          lx = (Math.random() - 0.5) * 0.03;
+          ly = 0.88 - btn * 0.14 + (Math.random() - 0.5) * 0.03;
+          lz = faceSign * 0.11;
+          c = GINGER_ICING;
+          pSize = 0.33;
+        } else {
+          // 8. White Icing Zig-Zag Cuffs on both wrists & ankles
+          isIce = 1;
+          const idx = k - 210;
+          const limb = idx % 4; // 0,1 = arms; 2,3 = legs
+          const u = ((Math.floor(idx / 4) % 5) / 4.0) * 2.0 - 1.0;
+          const zig = (Math.floor(idx / 4) % 2 === 0 ? 1 : -1) * 0.03;
+          const faceSign = idx % 8 < 4 ? 1 : -1;
+          if (limb < 2) {
+            const side = limb === 0 ? 1 : -1;
+            lx = side * (0.43 + zig);
+            ly = 0.84 + u * 0.095;
+          } else {
+            const side = limb === 2 ? 1 : -1;
+            lx = side * (0.28 + u * 0.095);
+            ly = 0.22 + zig;
+          }
+          lz = faceSign * 0.11;
+          c = GINGER_ICING;
+          pSize = 0.26;
+        }
+
+        lx *= sc;
+        ly *= sc;
+        lz *= sc;
+
+        const wx = gm.cx + lx * cosY + lz * sinY;
+        const wz = gm.cz - lx * sinY + lz * cosY;
+        const wy = baseY + ly;
+
+        const i3 = gmIdx * 3;
+        gingerLocalX[gmIdx] = lx;
+        gingerLocalY[gmIdx] = ly;
+        gingerLocalZ[gmIdx] = lz;
+        gingerManIdx[gmIdx] = m;
+        gingerBaseRGB[i3] = c[0];
+        gingerBaseRGB[i3 + 1] = c[1];
+        gingerBaseRGB[i3 + 2] = c[2];
+        gingerBaseSize[gmIdx] = pSize;
+        gingerPhase[gmIdx] = Math.random() * Math.PI * 2.0;
+        gingerIsIcing[gmIdx] = isIce;
+        gingerRot[gmIdx] = (Math.random() - 0.5) * 0.18;
+
+        const uScat = Math.random() * 2.0 - 1.0;
+        const sinPolar = Math.sqrt(Math.max(0.0, 1.0 - uScat * uScat));
+        const rad3D = 4.0 + 18.5 * Math.pow(Math.random(), 0.65);
+        gingerScatR[gmIdx] = Math.max(0.8, rad3D * sinPolar);
+        gingerScatY[gmIdx] = -1.0 + rad3D * uScat * 0.68;
+        gingerScatTheta[gmIdx] = Math.atan2(wz, wx) + 1.3 + Math.random() * 2.1;
+        gingerScatDelay[gmIdx] = Math.random() * 0.2;
+
+        gingerPos[i3] = wx;
+        gingerPos[i3 + 1] = wy;
+        gingerPos[i3 + 2] = wz;
+        gingerCol[i3] = c[0];
+        gingerCol[i3 + 1] = c[1];
+        gingerCol[i3 + 2] = c[2];
+        gingerSize[gmIdx] = pSize;
+        gmIdx++;
+      }
+    }
+
+    const gingerPosAttr = new THREE.BufferAttribute(gingerPos, 3).setUsage(THREE.DynamicDrawUsage);
+    const gingerColAttr = new THREE.BufferAttribute(gingerCol, 3).setUsage(THREE.DynamicDrawUsage);
+    const gingerSizeAttr = new THREE.BufferAttribute(gingerSize, 1).setUsage(THREE.DynamicDrawUsage);
+
+    gingerGeo.setAttribute('position', gingerPosAttr);
+    gingerGeo.setAttribute('color', gingerColAttr);
+    gingerGeo.setAttribute('size', gingerSizeAttr);
+    gingerGeo.setAttribute('aRotation', new THREE.BufferAttribute(gingerRot, 1));
+
+    const gingerPoints = new THREE.Points(gingerGeo, createStarPointsMaterial(0.98));
+    scene.add(gingerPoints);
 
     // =========================================================================
     // 8. GLOWING STAR FLARE TOPPER AT APEX
@@ -2075,161 +2152,122 @@
     const snowPoints = new THREE.Points(snowGeo, snowMaterial);
     scene.add(snowPoints);
 
-    // Subtle static celestial backdrop stars for 360° depth
-    {
-      const SKY_COUNT = 320;
-      const skyGeo = new THREE.BufferGeometry();
-      const skyPos = new Float32Array(SKY_COUNT * 3);
-      const skyCol = new Float32Array(SKY_COUNT * 3);
-      const skySize = new Float32Array(SKY_COUNT);
-      const skyRot = new Float32Array(SKY_COUNT);
+    // Twinkling 360° celestial starry night sky (hero lobby sky & distant night backdrop)
+    const SKY_COUNT = 2200;
+    const skyGeo = new THREE.BufferGeometry();
+    const skyPos = new Float32Array(SKY_COUNT * 3);
+    const skyCol = new Float32Array(SKY_COUNT * 3);
+    const skySize = new Float32Array(SKY_COUNT);
+    const skyRot = new Float32Array(SKY_COUNT);
+    const skyBaseRGB = new Float32Array(SKY_COUNT * 3);
+    const skyBaseSize = new Float32Array(SKY_COUNT);
+    const skyPhase = new Float32Array(SKY_COUNT);
+    const skySpeed = new Float32Array(SKY_COUNT);
+    const skyOrigR = new Float32Array(SKY_COUNT);
+    const skyOrigTheta = new Float32Array(SKY_COUNT);
+    const skyOrigY = new Float32Array(SKY_COUNT);
+    const skyPullDelay = new Float32Array(SKY_COUNT);
 
-      for (let i = 0; i < SKY_COUNT; i++) {
-        const u = Math.random();
-        const v = Math.random() * 0.68; // Upper sky hemisphere
-        const theta = u * Math.PI * 2.0;
-        const phi = Math.acos(1.0 - v);
-        const rad = 58.0 + Math.random() * 18.0;
-        const i3 = i * 3;
-        skyPos[i3] = rad * Math.sin(phi) * Math.cos(theta);
-        skyPos[i3 + 1] = rad * Math.cos(phi) - 6.0;
-        skyPos[i3 + 2] = rad * Math.sin(phi) * Math.sin(theta);
+    const SKY_PALETTE = [
+      hexToRgb('#ffffff'), // Pure Star White
+      hexToRgb('#e0f2fe'), // Crisp Ice White
+      hexToRgb('#bae6fd'), // Soft Sky Blue
+      hexToRgb('#fef3c7')  // Gentle Warm Starlight
+    ];
 
-        const b = 0.35 + Math.random() * 0.45;
-        skyCol[i3] = b * 0.88;
-        skyCol[i3 + 1] = b * 0.94;
-        skyCol[i3 + 2] = b;
-        skySize[i] = 0.35 + Math.random() * 0.55;
-        skyRot[i] = 0;
-      }
+    for (let i = 0; i < SKY_COUNT; i++) {
+      const u = Math.random() * 2.0 - 1.0; // Full 360° sphere
+      const sinP = Math.sqrt(Math.max(0.0, 1.0 - u * u));
+      const theta = Math.random() * Math.PI * 2.0;
+      // Rich depth layers from mid-sky to far celestial dome
+      const rad = i < 700 ? 18.0 + Math.random() * 28.0 : 44.0 + Math.random() * 38.0;
+      const cylR = rad * sinP;
+      const py = rad * u;
+      const i3 = i * 3;
+      skyPos[i3] = cylR * Math.cos(theta);
+      skyPos[i3 + 1] = py;
+      skyPos[i3 + 2] = cylR * Math.sin(theta);
 
-      skyGeo.setAttribute('position', new THREE.BufferAttribute(skyPos, 3));
-      skyGeo.setAttribute('color', new THREE.BufferAttribute(skyCol, 3));
-      skyGeo.setAttribute('size', new THREE.BufferAttribute(skySize, 1));
-      skyGeo.setAttribute('aRotation', new THREE.BufferAttribute(skyRot, 1));
-      scene.add(new THREE.Points(skyGeo, createStarPointsMaterial(0.55)));
+      skyOrigR[i] = cylR;
+      skyOrigTheta[i] = theta;
+      skyOrigY[i] = py;
+      skyPullDelay[i] = Math.random() * 0.16;
+
+      const tone = SKY_PALETTE[i % SKY_PALETTE.length];
+      const bright = 0.62 + Math.random() * 0.38;
+      skyBaseRGB[i3] = tone[0] * bright;
+      skyBaseRGB[i3 + 1] = tone[1] * bright;
+      skyBaseRGB[i3 + 2] = tone[2] * bright;
+
+      const roll = Math.random();
+      const sVal =
+        roll < 0.1
+          ? 1.35 + Math.random() * 0.95
+          : roll < 0.38
+            ? 0.75 + Math.random() * 0.55
+            : 0.38 + Math.random() * 0.38;
+      skyBaseSize[i] = sVal;
+      skyPhase[i] = Math.random() * Math.PI * 2.0;
+      skySpeed[i] = 1.8 + Math.random() * 3.2;
+      skyRot[i] = (Math.random() - 0.5) * 0.18;
+
+      skyCol[i3] = skyBaseRGB[i3];
+      skyCol[i3 + 1] = skyBaseRGB[i3 + 1];
+      skyCol[i3 + 2] = skyBaseRGB[i3 + 2];
+      skySize[i] = sVal;
     }
 
+    const skyPosAttr = new THREE.BufferAttribute(skyPos, 3).setUsage(THREE.DynamicDrawUsage);
+    const skyColAttr = new THREE.BufferAttribute(skyCol, 3).setUsage(THREE.DynamicDrawUsage);
+    const skySizeAttr = new THREE.BufferAttribute(skySize, 1).setUsage(THREE.DynamicDrawUsage);
+    skyGeo.setAttribute('position', skyPosAttr);
+    skyGeo.setAttribute('color', skyColAttr);
+    skyGeo.setAttribute('size', skySizeAttr);
+    skyGeo.setAttribute('aRotation', new THREE.BufferAttribute(skyRot, 1));
+
+    const skyMat = createStarPointsMaterial(1.0, 260.0);
+    const skyPoints = new THREE.Points(skyGeo, skyMat);
+    scene.add(skyPoints);
+
     // =========================================================================
-    // 10. VIETNAMESE UI INTERACTIONS & THEME TRANSITIONS
+    // 10. INTERACTIONS (SCROLL, PINCH & DOUBLE-CLICK/TAP DISPERSION)
     // =========================================================================
     let topperTargetCrownRGB = THEMES.classic.topperCrown;
     let topperCurrCrownRGB = [...THEMES.classic.topperCrown];
     let groundTargetGlowRGB = THEMES.classic.groundGlow;
     let groundCurrGlowRGB = [...THEMES.classic.groundGlow];
 
-    function applyColorTheme(themeKey) {
-      const themeData = THEMES[themeKey];
-      if (!themeData) return;
-      state.theme = themeKey;
+    const lobbyOverlay = document.getElementById('lobby-overlay');
 
-      const palette = themeData.colors;
-      for (let i = 0; i < FOLIAGE_COUNT; i++) {
-        const rgb = palette[folColorSlot[i]];
-        const i3 = i * 3;
-        folTargetRGB[i3] = rgb[0];
-        folTargetRGB[i3 + 1] = rgb[1];
-        folTargetRGB[i3 + 2] = rgb[2];
-      }
-
-      topperTargetCrownRGB = themeData.topperCrown;
-      groundTargetGlowRGB = themeData.groundGlow;
-
-      document.querySelectorAll('.theme-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.theme === themeKey);
-      });
+    function exitLobby() {
+      if (!state.inLobby) return;
+      state.inLobby = false;
+      state.introActive = true;
+      state.introTime = 0.0;
+      state.scatter = 1.0;
+      state.scatterTarget = 0.0;
+      document.body.classList.remove('in-lobby');
+      lobbyOverlay.classList.add('hidden');
     }
 
-    document.querySelectorAll('.theme-btn').forEach((btn) => {
-      btn.addEventListener('click', () => applyColorTheme(btn.dataset.theme));
-    });
-
-    const sliderScatter = document.getElementById('slider-scatter');
-    const valScatter = document.getElementById('val-scatter');
-
-    function setScatterTarget(nextValue) {
+    function setScatterTarget(nextValue, rate = 6.5) {
       const clamped = Math.max(0.0, Math.min(1.0, nextValue));
       state.scatterTarget = clamped;
-      sliderScatter.value = clamped.toFixed(2);
-      valScatter.textContent = `${Math.round(clamped * 100)}%`;
-    }
-
-    sliderScatter.addEventListener('input', (e) => {
-      setScatterTarget(parseFloat(e.target.value));
-    });
-
-    const sliderRotation = document.getElementById('slider-rotation');
-    const valRotation = document.getElementById('val-rotation');
-    sliderRotation.addEventListener('input', (e) => {
-      state.rotationSpeed = parseFloat(e.target.value);
-      const formatted = Number.isInteger(state.rotationSpeed * 2)
-        ? state.rotationSpeed.toFixed(1)
-        : state.rotationSpeed.toFixed(2);
-      valRotation.textContent = `${formatted}x`;
-      controls.autoRotateSpeed = 0.75 * state.rotationSpeed;
-    });
-
-    const sliderTwinkle = document.getElementById('slider-twinkle');
-    const valTwinkle = document.getElementById('val-twinkle');
-    sliderTwinkle.addEventListener('input', (e) => {
-      state.twinkleIntensity = parseFloat(e.target.value);
-      valTwinkle.textContent = `${Math.round(state.twinkleIntensity * 100)}%`;
-    });
-
-    const toggleOrnaments = document.getElementById('toggle-ornaments');
-    toggleOrnaments.addEventListener('change', (e) => {
-      state.ornamentsEnabled = e.target.checked;
-    });
-
-    const toggleSnow = document.getElementById('toggle-snow');
-    toggleSnow.addEventListener('change', (e) => {
-      state.snowEnabled = e.target.checked;
-    });
-
-    const toggleAutoRotate = document.getElementById('toggle-autorotate');
-    toggleAutoRotate.addEventListener('change', (e) => {
-      state.autoRotate = e.target.checked;
-      controls.autoRotate = state.autoRotate;
-    });
-
-    // Collapsible Control Panel logic
-    const controlPanel = document.getElementById('control-panel');
-    const panelFab = document.getElementById('panel-fab');
-    const fabLabel = document.getElementById('fab-label');
-    const panelClose = document.getElementById('panel-close');
-
-    function setPanelVisible(visible) {
-      controlPanel.classList.toggle('collapsed', !visible);
-      document.body.classList.toggle('clean-view', !visible);
-      panelFab.setAttribute('aria-expanded', String(visible));
-      fabLabel.textContent = visible ? 'Ẩn bảng' : 'Hiện bảng';
-    }
-
-    panelFab.addEventListener('click', () => {
-      const isCurrentlyCollapsed = controlPanel.classList.contains('collapsed');
-      setPanelVisible(isCurrentlyCollapsed);
-    });
-
-    panelClose.addEventListener('click', () => {
-      setPanelVisible(false);
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !controlPanel.classList.contains('collapsed')) {
-        setPanelVisible(false);
-      } else if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const isCurrentlyCollapsed = controlPanel.classList.contains('collapsed');
-        setPanelVisible(isCurrentlyCollapsed);
+      state.scatterRate = rate;
+      if (state.inLobby && clamped < 0.92) {
+        exitLobby();
+      } else if (state.introActive && Math.abs(clamped - 0.0) > 0.02) {
+        // User took manual control mid-intro
+        state.introActive = false;
+        controls.autoRotate = state.autoRotate;
+        controls.autoRotateSpeed = 0.75 * state.rotationSpeed;
       }
-    });
+    }
 
     // Mouse wheel: scroll out (deltaY > 0) disperses stars; scroll in (deltaY < 0) reassembles tree
     window.addEventListener(
       'wheel',
       (e) => {
-        if (controlPanel.contains(e.target) && !controlPanel.classList.contains('collapsed')) {
-          return;
-        }
         e.preventDefault();
 
         let delta = e.deltaY;
@@ -2237,14 +2275,15 @@
         else if (e.deltaMode === 2) delta *= 300;
 
         const step = Math.max(-0.22, Math.min(0.22, delta * 0.00115));
-        setScatterTarget(state.scatterTarget + step);
+        setScatterTarget(state.scatterTarget + step, 6.5);
       },
       { passive: false }
     );
 
     // Unified Pointer Events double-click / double-tap detector (works on iOS, Android, simulators & desktop)
     function toggleScatterMode() {
-      setScatterTarget(state.scatterTarget < 0.5 ? 1.0 : 0.0);
+      // Slower, dreamy cinematic rate when toggling via double-tap / double-click
+      setScatterTarget(state.scatterTarget < 0.5 ? 1.0 : 0.0, 2.0);
     }
 
     const activePointers = new Set();
@@ -2290,7 +2329,15 @@
       if (isCancel || !wasTracked || activePointers.size > 0 || tapMoved) return;
 
       const now = performance.now();
-      if (now - tapStartTime > 380) return;
+      if (now - tapStartTime > 420) return;
+
+      // In starry-sky lobby: a single click/tap anywhere converges the stars into the Christmas scene
+      if (state.inLobby) {
+        lastTapTime = 0;
+        exitLobby();
+        setScatterTarget(0.0);
+        return;
+      }
 
       if (now - lastTapTime < 420 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 60) {
         lastTapTime = 0;
@@ -2352,7 +2399,9 @@
     window.addEventListener('resize', () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      camera.aspect = w / h;
+      const aspect = w / h;
+      baseCamDist = getBaseCameraDist(aspect);
+      camera.aspect = aspect;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       const pr = Math.min(window.devicePixelRatio, 2);
@@ -2374,28 +2423,171 @@
       lastTime = now;
       elapsed += dt;
 
+      // Gravitational star-suction intro choreography (lobby starry sky -> vortex pull -> Christmas tree)
+      const INTRO_DURATION = 2.65;
+      let sceneReveal = 0.0;
+      let skyOpacity = 1.0;
+      let skyNeedsPosUpdate = false;
+
+      if (state.inLobby) {
+        state.lobbyMix = 1.0;
+        sceneReveal = 0.0;
+        skyOpacity = 1.0;
+      } else if (state.introActive) {
+        state.introTime += dt;
+        const p = Math.min(1.0, state.introTime / INTRO_DURATION);
+
+        // 1. Pull the actual starry sky stars inward in a swirling gravitational vortex (p: 0 -> 0.64)
+        if (p < 0.66) {
+          skyNeedsPosUpdate = true;
+          const pullPhase = p / 0.64;
+          const fadeOut = p > 0.44 ? Math.max(0.0, 1.0 - (p - 0.44) / 0.22) : 1.0;
+          skyOpacity = fadeOut;
+
+          for (let i = 0; i < SKY_COUNT; i++) {
+            const i3 = i * 3;
+            let localP = (pullPhase - skyPullDelay[i]) / (1.0 - 0.16);
+            if (localP < 0.0) localP = 0.0;
+            else if (localP > 1.0) localP = 1.0;
+            // Accelerating gravity pull curve
+            const suck = localP * localP * localP;
+
+            const r = skyOrigR[i] * (1.0 - suck * 0.94);
+            const th = skyOrigTheta[i] + suck * 4.8;
+            const py = skyOrigY[i] * (1.0 - suck * 0.84) + 0.6 * suck;
+
+            skyPos[i3] = r * Math.cos(th);
+            skyPos[i3 + 1] = py;
+            skyPos[i3 + 2] = r * Math.sin(th);
+
+            const pulse = 0.5 + 0.5 * Math.sin(elapsed * skySpeed[i] + skyPhase[i]);
+            const rushGlow = (0.35 + 0.85 * pulse) * (1.0 + suck * 0.85);
+            // Warm golden shift as stars rush into the tree core
+            skyCol[i3] = (skyBaseRGB[i3] * (1.0 - suck * 0.35) + 1.0 * suck * 0.35) * rushGlow;
+            skyCol[i3 + 1] = (skyBaseRGB[i3 + 1] * (1.0 - suck * 0.35) + 0.85 * suck * 0.35) * rushGlow;
+            skyCol[i3 + 2] = (skyBaseRGB[i3 + 2] * (1.0 - suck * 0.55) + 0.35 * suck * 0.55) * rushGlow;
+            skySize[i] = skyBaseSize[i] * (0.68 + 0.52 * pulse) * (1.0 + suck * 0.45);
+          }
+        } else {
+          // Restore outer night sky gently behind the newly formed Christmas tree
+          skyNeedsPosUpdate = true;
+          const restoreT = Math.min(1.0, (p - 0.66) / 0.34);
+          skyOpacity = 0.58 * restoreT * restoreT * (3.0 - 2.0 * restoreT);
+          for (let i = 0; i < SKY_COUNT; i++) {
+            const i3 = i * 3;
+            const r = skyOrigR[i];
+            const th = skyOrigTheta[i];
+            skyPos[i3] = r * Math.cos(th);
+            skyPos[i3 + 1] = skyOrigY[i];
+            skyPos[i3 + 2] = r * Math.sin(th);
+
+            const pulse = 0.5 + 0.5 * Math.sin(elapsed * skySpeed[i] + skyPhase[i]);
+            const tw = 0.26 + 0.92 * pulse;
+            skyCol[i3] = skyBaseRGB[i3] * tw;
+            skyCol[i3 + 1] = skyBaseRGB[i3 + 1] * tw;
+            skyCol[i3 + 2] = skyBaseRGB[i3 + 2] * tw;
+            skySize[i] = skyBaseSize[i] * (0.64 + 0.54 * pulse);
+          }
+        }
+
+        // 2. Ignite & pull the Christmas tree stars inward from the rushing vortex (p: 0.14 -> 1.0)
+        const revT = Math.max(0.0, Math.min(1.0, (p - 0.14) / 0.38));
+        sceneReveal = revT * revT * (3.0 - 2.0 * revT);
+
+        const convT = Math.max(0.0, Math.min(1.0, (p - 0.1) / 0.88));
+        // Dramatic ease-in-out vortex suction into final Christmas tree
+        const easeConv = convT < 0.5
+          ? 4.0 * convT * convT * convT
+          : 1.0 - Math.pow(-2.0 * convT + 2.0, 3.0) * 0.5;
+        state.scatter = 1.0 - easeConv;
+        state.lobbyMix = 1.0 - sceneReveal;
+
+        // Gently ramp up auto-rotation as the tree finishes forming
+        if (p > 0.58) {
+          const rotRamp = Math.min(1.0, (p - 0.58) / 0.42);
+          controls.autoRotate = state.autoRotate;
+          controls.autoRotateSpeed = 0.75 * state.rotationSpeed * rotRamp;
+        }
+
+        if (p >= 1.0) {
+          state.introActive = false;
+          state.lobbyMix = 0.0;
+          state.scatter = 0.0;
+          state.scatterTarget = 0.0;
+          controls.autoRotate = state.autoRotate;
+          controls.autoRotateSpeed = 0.75 * state.rotationSpeed;
+        }
+      } else {
+        // Normal post-intro state
+        state.lobbyMix = 0.0;
+        sceneReveal = 1.0;
+        skyOpacity = 0.58;
+
+        // Smooth framerate-independent star dispersion / convergence interpolation
+        const scatterLerp = 1.0 - Math.exp(-dt * state.scatterRate);
+        state.scatter += (state.scatterTarget - state.scatter) * scatterLerp;
+        if (Math.abs(state.scatterTarget - state.scatter) < 0.0002) {
+          state.scatter = state.scatterTarget;
+        }
+      }
+
+      const showMainScene = sceneReveal > 0.004;
+
+      // Update serene twinkling 360° starry night sky when not in active suction phase
+      skyMat.uniforms.uOpacity.value = skyOpacity;
+      if (!state.introActive) {
+        for (let i = 0; i < SKY_COUNT; i++) {
+          const i3 = i * 3;
+          const pulse = 0.5 + 0.5 * Math.sin(elapsed * skySpeed[i] + skyPhase[i]);
+          const tw = 0.26 + 0.92 * pulse;
+          skyCol[i3] = skyBaseRGB[i3] * tw;
+          skyCol[i3 + 1] = skyBaseRGB[i3 + 1] * tw;
+          skyCol[i3 + 2] = skyBaseRGB[i3 + 2] * tw;
+          skySize[i] = skyBaseSize[i] * (0.64 + 0.54 * pulse);
+        }
+      }
+      if (skyNeedsPosUpdate) skyPosAttr.needsUpdate = true;
+      skyColAttr.needsUpdate = true;
+      skySizeAttr.needsUpdate = true;
+
+      // Gate visibility & opacity of all Christmas scene elements by sceneReveal
+      foliagePoints.visible = showMainScene;
+      trunkPoints.visible = showMainScene;
+      groundPoints.visible = showMainScene;
+      propPoints.visible = showMainScene;
+      giftPoints.visible = showMainScene;
+      housePoints.visible = showMainScene;
+      candyPoints.visible = showMainScene;
+      pinePoints.visible = showMainScene;
+      gingerPoints.visible = showMainScene;
+      topperGroup.visible = showMainScene;
+
+      foliagePoints.material.uniforms.uOpacity.value = 0.95 * sceneReveal;
+      trunkPoints.material.uniforms.uOpacity.value = 0.88 * sceneReveal;
+      groundPoints.material.uniforms.uOpacity.value = 0.82 * sceneReveal;
+      propPoints.material.uniforms.uOpacity.value = 0.92 * sceneReveal;
+      giftPoints.material.uniforms.uOpacity.value = 0.94 * sceneReveal;
+      housePoints.material.uniforms.uOpacity.value = 1.0 * sceneReveal;
+      candyPoints.material.uniforms.uOpacity.value = 0.98 * sceneReveal;
+      pinePoints.material.uniforms.uOpacity.value = 0.95 * sceneReveal;
+      gingerPoints.material.uniforms.uOpacity.value = 0.98 * sceneReveal;
+
       // Smoothly interpolate toggles
       const targetOrnMix = state.ornamentsEnabled ? 1.0 : 0.0;
       state.ornamentMix += (targetOrnMix - state.ornamentMix) * Math.min(1.0, dt * 6.5);
-      ornamentPoints.visible = state.ornamentMix > 0.004;
-      ornMaterial.uniforms.uOpacity.value = state.ornamentMix;
+      ornamentPoints.visible = showMainScene && state.ornamentMix > 0.004;
+      ornMaterial.uniforms.uOpacity.value = state.ornamentMix * sceneReveal;
 
       const targetSnowMix = state.snowEnabled ? 1.0 : 0.0;
       state.snowMix += (targetSnowMix - state.snowMix) * Math.min(1.0, dt * 5.0);
-      snowPoints.visible = state.snowMix > 0.004;
-      snowMaterial.uniforms.uOpacity.value = 0.78 * state.snowMix;
+      snowPoints.visible = showMainScene && state.snowMix > 0.004;
+      snowMaterial.uniforms.uOpacity.value = 0.78 * state.snowMix * sceneReveal;
 
-      // Smooth framerate-independent star dispersion / convergence interpolation
-      const scatterLerp = 1.0 - Math.exp(-dt * 7.5);
-      state.scatter += (state.scatterTarget - state.scatter) * scatterLerp;
-      if (Math.abs(state.scatterTarget - state.scatter) < 0.0002) {
-        state.scatter = state.scatterTarget;
-      }
       const sGlobal = state.scatter;
       const invDelaySpan = 1.0 / 0.78;
 
       // Smoothly widen camera framing & polar orbit freedom as stars disperse
-      const desiredCamDist = 25.5 + sGlobal * 5.5;
+      const desiredCamDist = baseCamDist + sGlobal * 6.0;
       controls.minDistance = desiredCamDist;
       controls.maxDistance = desiredCamDist;
       controls.maxPolarAngle = Math.PI * (0.55 + 0.32 * sGlobal);
@@ -2776,12 +2968,12 @@
 
         const isWin = houseIsWindow[i] === 1;
         const glow = isWin
-          ? 1.15 + 0.18 * Math.sin(elapsed * 3.1 + housePhase[i]) * twinkleAmt
-          : 1.02 + 0.14 * Math.sin(elapsed * 1.8 + housePhase[i]) * twinkleAmt;
+          ? 1.28 + 0.18 * Math.sin(elapsed * 3.1 + housePhase[i]) * twinkleAmt
+          : 1.16 + 0.14 * Math.sin(elapsed * 1.8 + housePhase[i]) * twinkleAmt;
         houseCol[i3] = houseBaseRGB[i3] * glow;
         houseCol[i3 + 1] = houseBaseRGB[i3 + 1] * glow;
         houseCol[i3 + 2] = houseBaseRGB[i3 + 2] * glow;
-        houseSize[i] = houseBaseSize[i] * (isWin ? 1.05 + 0.15 * glow : 1.0 + 0.08 * glow) * (1.0 + es * 0.15);
+        houseSize[i] = houseBaseSize[i] * (isWin ? 1.08 + 0.14 * glow : 1.04 + 0.08 * glow) * (1.0 + es * 0.15);
       }
       housePosAttr.needsUpdate = true;
       houseColAttr.needsUpdate = true;
@@ -2814,6 +3006,121 @@
         smokeSizeAttr.needsUpdate = true;
       }
 
+      // 4E. Update Festive Candy Canes Beside the Cottages
+      for (let i = 0; i < CANDY_COUNT; i++) {
+        const i3 = i * 3;
+        let rawS = (sGlobal - candyScatDelay[i]) * invDelaySpan;
+        if (rawS < 0.0) rawS = 0.0;
+        else if (rawS > 1.0) rawS = 1.0;
+        const es = rawS * rawS * (3.0 - 2.0 * rawS);
+
+        if (es <= 0.0001) {
+          candyPos[i3] = candyBaseX[i];
+          candyPos[i3 + 1] = candyBaseY[i];
+          candyPos[i3 + 2] = candyBaseZ[i];
+        } else {
+          const bx = candyBaseX[i];
+          const bz = candyBaseZ[i];
+          const br = Math.hypot(bx, bz);
+          const bAng = Math.atan2(bz, bx);
+          const r = br + (candyScatR[i] - br) * es;
+          const th = bAng + (candyScatTheta[i] - bAng) * es;
+          candyPos[i3] = Math.cos(th) * r;
+          candyPos[i3 + 1] = candyBaseY[i] + (candyScatY[i] - candyBaseY[i]) * es;
+          candyPos[i3 + 2] = Math.sin(th) * r;
+        }
+
+        const shimmer = 0.96 + 0.16 * Math.sin(elapsed * 2.5 + candyPhase[i]) * twinkleAmt;
+        candyCol[i3] = candyBaseRGB[i3] * shimmer;
+        candyCol[i3 + 1] = candyBaseRGB[i3 + 1] * shimmer;
+        candyCol[i3 + 2] = candyBaseRGB[i3 + 2] * shimmer;
+        candySize[i] = candyBaseSize[i] * (0.95 + 0.12 * shimmer) * (1.0 + es * 0.15);
+      }
+      candyPosAttr.needsUpdate = true;
+      candyColAttr.needsUpdate = true;
+      candySizeAttr.needsUpdate = true;
+
+      // 4F. Update Snow-Dusted Village Pine Trees Beside the Cottages
+      for (let i = 0; i < PINE_COUNT; i++) {
+        const i3 = i * 3;
+        let rawS = (sGlobal - pineScatDelay[i]) * invDelaySpan;
+        if (rawS < 0.0) rawS = 0.0;
+        else if (rawS > 1.0) rawS = 1.0;
+        const es = rawS * rawS * (3.0 - 2.0 * rawS);
+
+        if (es <= 0.0001) {
+          pinePos[i3] = pineBaseX[i];
+          pinePos[i3 + 1] = pineBaseY[i];
+          pinePos[i3 + 2] = pineBaseZ[i];
+        } else {
+          const bx = pineBaseX[i];
+          const bz = pineBaseZ[i];
+          const br = Math.hypot(bx, bz);
+          const bAng = Math.atan2(bz, bx);
+          const r = br + (pineScatR[i] - br) * es;
+          const th = bAng + (pineScatTheta[i] - bAng) * es;
+          pinePos[i3] = Math.cos(th) * r;
+          pinePos[i3 + 1] = pineBaseY[i] + (pineScatY[i] - pineBaseY[i]) * es;
+          pinePos[i3 + 2] = Math.sin(th) * r;
+        }
+
+        const shimmer = 0.92 + 0.18 * Math.sin(elapsed * 2.2 + pinePhase[i]) * twinkleAmt;
+        pineCol[i3] = pineBaseRGB[i3] * shimmer;
+        pineCol[i3 + 1] = pineBaseRGB[i3 + 1] * shimmer;
+        pineCol[i3 + 2] = pineBaseRGB[i3 + 2] * shimmer;
+        pineSize[i] = pineBaseSize[i] * (0.94 + 0.12 * shimmer) * (1.0 + es * 0.15);
+      }
+      pinePosAttr.needsUpdate = true;
+      pineColAttr.needsUpdate = true;
+      pineSizeAttr.needsUpdate = true;
+
+      // 4G. Update Gingerbread Men (grounded calmly on snowfield + dispersion)
+      const gmBaseY = GROUND_Y + 0.08;
+      for (let i = 0; i < GINGER_COUNT; i++) {
+        const i3 = i * 3;
+        let rawS = (sGlobal - gingerScatDelay[i]) * invDelaySpan;
+        if (rawS < 0.0) rawS = 0.0;
+        else if (rawS > 1.0) rawS = 1.0;
+        const es = rawS * rawS * (3.0 - 2.0 * rawS);
+
+        const gm = GINGER_MEN[gingerManIdx[i]];
+        const lx = gingerLocalX[i];
+        const ly = gingerLocalY[i];
+        const lz = gingerLocalZ[i];
+
+        const cosY = Math.cos(gm.yaw);
+        const sinY = Math.sin(gm.yaw);
+        const bx = gm.cx + lx * cosY + lz * sinY;
+        const bz = gm.cz - lx * sinY + lz * cosY;
+        const by = gmBaseY + ly;
+
+        if (es <= 0.0001) {
+          gingerPos[i3] = bx;
+          gingerPos[i3 + 1] = by;
+          gingerPos[i3 + 2] = bz;
+        } else {
+          const br = Math.hypot(bx, bz);
+          const bAng = Math.atan2(bz, bx);
+          const r = br + (gingerScatR[i] - br) * es;
+          const th = bAng + (gingerScatTheta[i] - bAng) * es;
+          gingerPos[i3] = Math.cos(th) * r;
+          gingerPos[i3 + 1] = by + (gingerScatY[i] - by) * es;
+          gingerPos[i3 + 2] = Math.sin(th) * r;
+        }
+
+        const isIce = gingerIsIcing[i] === 1;
+        const shimmer = isIce
+          ? 1.08 + 0.14 * Math.sin(elapsed * 2.8 + gingerPhase[i]) * twinkleAmt
+          : 0.94 + 0.14 * Math.sin(elapsed * 2.2 + gingerPhase[i]) * twinkleAmt;
+        gingerCol[i3] = gingerBaseRGB[i3] * shimmer;
+        gingerCol[i3 + 1] = gingerBaseRGB[i3 + 1] * shimmer;
+        gingerCol[i3 + 2] = gingerBaseRGB[i3 + 2] * shimmer;
+        gingerSize[i] = gingerBaseSize[i] * (isIce ? 1.04 : 0.96) * (1.0 + es * 0.15);
+      }
+      gingerPosAttr.needsUpdate = true;
+      gingerColAttr.needsUpdate = true;
+      gingerSizeAttr.needsUpdate = true;
+
       // 5. Update Tree Topper Star Flare (pulsing scale, halo glow & smooth dispersion dissolve)
       topperCurrCrownRGB[0] += (topperTargetCrownRGB[0] - topperCurrCrownRGB[0]) * colorLerp;
       topperCurrCrownRGB[1] += (topperTargetCrownRGB[1] - topperCurrCrownRGB[1]) * colorLerp;
@@ -2841,8 +3148,8 @@
       );
       topperFlareSprite.scale.setScalar((4.3 + 0.6 * Math.sin(elapsed * 3.1)) * scatterGlowBoost);
       topperHaloSprite.scale.setScalar((6.2 + 0.85 * Math.sin(elapsed * 2.4)) * scatterGlowBoost);
-      topperHaloMat.opacity = Math.min(1.0, 0.62 + 0.16 * Math.sin(elapsed * 2.4) + sGlobal * 0.26);
-      topperFlareMat.opacity = 1.0;
+      topperHaloMat.opacity = Math.min(1.0, 0.62 + 0.16 * Math.sin(elapsed * 2.4) + sGlobal * 0.26) * sceneReveal;
+      topperFlareMat.opacity = 1.0 * sceneReveal;
 
       // 6. Update Ambient Falling Snow (gentle horizontal wind sway & seamless top reset)
       if (snowPoints.visible) {
